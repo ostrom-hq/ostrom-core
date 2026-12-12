@@ -107,6 +107,15 @@ public object CloudSessionLabels {
 
     /** The label naming the session that asked for this one (TeamCode's `teamcode.parent`): the asking session's id. */
     public const val PARENT: String = "ostrom.parent"
+
+    /**
+     * A value: at most [MAX_VALUE] characters, without control characters (TeamCode's `LabelRules`).
+     *
+     * @param value The value.
+     *
+     * @return Whether the server keeps it.
+     */
+    public fun isValue(value: String): Boolean = value.length <= MAX_VALUE && value.none { it.isISOControl() }
 }
 
 /**

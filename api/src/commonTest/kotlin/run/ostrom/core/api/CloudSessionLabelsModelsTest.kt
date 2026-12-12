@@ -57,4 +57,10 @@ class CloudSessionLabelsModelsTest {
             assertFalse(CloudSessionLabels.KEY.matches(it), it)
         }
     }
+
+    @Test
+    fun aValueIsShortAndHoldsNoControlCharacter() {
+        listOf("", "1234", "a=b c", "é", "x".repeat(256)).forEach { assertTrue(CloudSessionLabels.isValue(it), it) }
+        listOf("x".repeat(257), "a\nb", "\u0000", "tab\t").forEach { assertFalse(CloudSessionLabels.isValue(it), it) }
+    }
 }
