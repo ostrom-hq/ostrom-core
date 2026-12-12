@@ -509,23 +509,63 @@ public object ServerFeatures {
      */
     public const val RUNNERS_CLOUD_LOCAL: String = "runners.cloud.local.v1"
 
+    /**
+     * The organization's session directory (TeamCode's cloud.sessions.directory.v1):
+     * `GET /api/v1/cloud/sessions?scope=org` lists every member's running and paused sessions, of every kind, with
+     * their id, name, owner and creation only ([CloudSessionDirectoryPage]); any member and a session's own agent
+     * token read it.
+     */
+    public const val RUNNERS_CLOUD_DIRECTORY: String = "runners.cloud.directory.v1"
+
+    /**
+     * Messages between sessions (TeamCode's cloud.sessions.agent-messages.v1):
+     * `POST /api/v1/cloud/sessions/{id}/agent-messages` ([SendAgentMessageRequest], [AgentMessage]) queues a message
+     * on another session of the organization, waking it, and `expectReply` opens a `session` wait on the sender that
+     * the reply resolves.
+     */
+    public const val RUNNERS_CLOUD_AGENT_MESSAGES: String = "runners.cloud.agentmessages.v1"
+
+    /**
+     * Sessions started by a session (TeamCode's cloud.sessions.start-requests.v1): a session's own agent token asks
+     * `POST /api/v1/cloud/sessions` with `kind: remote` to start a session on one of its owner's devices; the owner
+     * approves through a wait ([CloudSessionApproval]), unless they approve the session's tool uses in advance.
+     */
+    public const val RUNNERS_CLOUD_START_REQUESTS: String = "runners.cloud.startrequests.v1"
+
+    /**
+     * Devices' details (TeamCode's devices.details.v1): `GET /api/v1/devices?include=folders,sessions` adds each
+     * device's published folders and hosted session counts ([DeviceDetails]), and a session's own agent token lists
+     * its owner's devices, `current` marking the one it runs on.
+     */
+    public const val DEVICES_DETAILS: String = "devices.details.v1"
+
+    /**
+     * The `ostrom-sessions` MCP server of an agent (TeamCode's sessions.mcp.v1, docs/sessions.md): the server serves
+     * what its tools need, the directory, messages between sessions and the devices' details, to a session's own agent
+     * token. Starting a session is [RUNNERS_CLOUD_START_REQUESTS].
+     */
+    public const val SESSIONS_MCP: String = "sessions.mcp.v1"
+
     /** Every key this ostrom-core knows, in contract order. */
     public val ALL: List<String> = listOf(
         ADMIN_SETTINGS, ARTIFACTS, AUDIT, AUTOMATIONS, BILLING, BUDGETS, CAPACITY_API_PRICES, CAPACITY_BUDGET_OVERRIDES,
         CAPACITY_FORECASTS, CAPACITY_PACING, CAPACITY_POOL_SIZE, CAPACITY_USAGE_RECONCILIATION, CLOUD_ADMIN, DEVICES,
+        DEVICES_DETAILS,
         ENVIRONMENT, EVENTS, GATES, GITHUB, GITHUB_LINK, GOVERNANCE, HOOKS, IMPORT_TEAMCODE, INFERENCE, INFERENCE_QUEUE,
         INFERENCE_CANCEL, MCP, MCP_PERSONAL, MEMORY, NOTIFICATIONS, NOTIFICATIONS_PUSH, NOTIFICATIONS_PUSH_TEST,
-        PACKAGES, RECEIPTS, REPORTS, RULES, RUNNERS, RUNNERS_CLOUD, RUNNERS_CLOUD_AGENT, RUNNERS_CLOUD_CONVERSATION,
+        PACKAGES, RECEIPTS, REPORTS, RULES, RUNNERS, RUNNERS_CLOUD, RUNNERS_CLOUD_AGENT, RUNNERS_CLOUD_AGENT_MESSAGES,
+        RUNNERS_CLOUD_CONVERSATION, RUNNERS_CLOUD_DIRECTORY,
         RUNNERS_CLOUD_EFFORT, RUNNERS_CLOUD_ENVIRONMENT, RUNNERS_CLOUD_FILES, RUNNERS_CLOUD_GITHUB, RUNNERS_CLOUD_HOOKS,
         RUNNERS_CLOUD_IDEMPOTENCY, RUNNERS_CLOUD_INFERENCE, RUNNERS_CLOUD_LOCAL, RUNNERS_CLOUD_MODEL,
         RUNNERS_CLOUD_ON_BEHALF,
         RUNNERS_CLOUD_ON_BEHALF_WRITES, RUNNERS_CLOUD_PERMISSIONS,
         RUNNERS_CLOUD_PERMISSIONS_BYPASS, RUNNERS_CLOUD_PROFILES, RUNNERS_CLOUD_PROFILES_MEMBER, RUNNERS_CLOUD_REMOTE,
         RUNNERS_CLOUD_REMOTE_DAEMON, RUNNERS_CLOUD_REMOTE_RESUME,
-        RUNNERS_CLOUD_RETENTION, RUNNERS_CLOUD_SESSIONS_OWNER, RUNNERS_CLOUD_SKILLS, RUNNERS_CLOUD_TASKS,
+        RUNNERS_CLOUD_RETENTION, RUNNERS_CLOUD_SESSIONS_OWNER, RUNNERS_CLOUD_SKILLS, RUNNERS_CLOUD_START_REQUESTS,
+        RUNNERS_CLOUD_TASKS,
         RUNNERS_CLOUD_TRANSCRIPT_FEEDS,
         RUNNERS_CLOUD_TRANSCRIPT_LIVE, RUNNERS_CLOUD_TRANSFER,
-        RUNNERS_CLOUD_VARIABLES, SECRETS, SESSIONS, SESSIONS_ACTIVITY, SESSIONS_LABELS,
+        RUNNERS_CLOUD_VARIABLES, SECRETS, SESSIONS, SESSIONS_ACTIVITY, SESSIONS_LABELS, SESSIONS_MCP,
         LAUNCHES_LIMITS, SERVICE_KEY_SCOPES, SHARING, SHARING_HANDOVER, SKILLS, SLACK, DISCORD, TODOS, USAGE, WAITS,
         WAITS_WAKE, WAITS_TIMED, WAITS_SECRETS, WEBHOOKS, WORKFLOWS, WORKFLOWS_DELIVER, WORKFLOWS_SETTINGS, LICENSE,
     )
