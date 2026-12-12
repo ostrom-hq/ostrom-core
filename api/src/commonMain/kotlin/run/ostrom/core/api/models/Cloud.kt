@@ -39,6 +39,8 @@ import run.ostrom.core.api.UnknownFallbackEnumSerializer
  * @property runId The workflow run that started it, when a run did.
  * @property automationId The automation that started it, when one did.
  * @property createdBy Who created it (`runners.cloud.onbehalf.v1`); null for a session created before the feature.
+ * @property labels Its labels (`runners.cloud.labels.v1`, TeamCode's): non-secret `key=value` pairs given at creation,
+ *   never changed; null when it has none. A session another session started carries [CloudSessionLabels.PARENT].
  */
 @Serializable
 public data class CloudSession(
@@ -80,7 +82,26 @@ public data class CloudSession(
     val host: CloudSessionHost? = null,
     val createdBy: CloudAttribution? = null,
     val launchId: String? = null,
+    val labels: Map<String, String>? = null,
 )
+
+/**
+ * The labels of a cloud session (`runners.cloud.labels.v1`, TeamCode's `LabelRules`, docs/cloud-sessions.md): at most
+ * [MAX] non-secret pairs, each key 1 to 63 characters of lowercase letters, digits, `.`, `_`, `/` or `-`, starting and
+ * ending with a letter or a digit, each value at most [MAX_VALUE] characters without control characters. The server
+ * checks them (400 `invalid_label`).
+ */
+public object CloudSessionLabels {
+    /** The most labels a session carries, and the most `label` filters of a list. */
+    public const val MAX: Int = 16
+
+    /** The longest value. */
+    public const val MAX_VALUE: Int = 256
+
+    /** The label naming the session that asked for this one (TeamCode's `teamcode.parent`): the asking session's id. */
+    public const val PARENT: String = "ostrom.parent"
+}
+}
 
 /**
  * Who created a cloud session (`runners.cloud.onbehalf.v1`, TeamCode's attribution).
@@ -247,6 +268,9 @@ public enum class CloudAgentKind(
  * @property launchId With [kind] `local` (`runners.cloud.local.v1`): the caller's own `ostrom <agent>` launch, still
  *   running, the session is attached to (send it as the `Idempotency-Key` too). A second request for the same launch
  *   returns the first session. Left out of the body when null.
+ * @property labels Its labels (`runners.cloud.labels.v1`, [CloudSessionLabels]), part of the request an
+ *   `Idempotency-Key` is kept with, whatever their order. A server without the capability ignores them: check it
+ *   first. Left out of the body when null.
  */
 @Serializable
 public data class CreateCloudSessionRequest(
@@ -268,6 +292,7 @@ public data class CreateCloudSessionRequest(
     val folderId: String? = null,
     val resumeSessionId: String? = null,
     val launchId: String? = null,
+    val labels: Map<String, String>? = null,
 )
 
 /** A page of the caller's cloud sessions, newest first; [next] is the cursor of the following page. */

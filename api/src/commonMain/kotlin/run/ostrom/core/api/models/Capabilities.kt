@@ -526,6 +526,15 @@ public object ServerFeatures {
     public const val RUNNERS_CLOUD_DIRECTORY: String = "runners.cloud.directory.v1"
 
     /**
+     * Labels on cloud sessions (TeamCode's `cloud_session_labels`): `labels` on `POST /api/v1/cloud/sessions`
+     * ([CreateCloudSessionRequest.labels], [CloudSessionLabels]), returned in the session ([CloudSession.labels]) and
+     * filtered by `GET /api/v1/cloud/sessions?label=key=value` (repeatable). A session started by another session
+     * carries [CloudSessionLabels.PARENT]. A CLI refuses `--label` against a server without it rather than dropping
+     * the labels.
+     */
+    public const val RUNNERS_CLOUD_LABELS: String = "runners.cloud.labels.v1"
+
+    /**
      * Messages between sessions (TeamCode's cloud.sessions.agent-messages.v1):
      * `POST /api/v1/cloud/sessions/{id}/agent-messages` ([SendAgentMessageRequest], [AgentMessage]) queues a message
      * on another session of the organization, waking it, and `expectReply` opens a `session` wait on the sender that
@@ -564,7 +573,8 @@ public object ServerFeatures {
         NOTIFICATIONS_PUSH_TEST, PACKAGES, RECEIPTS, REPORTS, RULES, RUNNERS, RUNNERS_CLOUD, RUNNERS_CLOUD_AGENT,
         RUNNERS_CLOUD_AGENT_MESSAGES, RUNNERS_CLOUD_CONVERSATION, RUNNERS_CLOUD_DIRECTORY,
         RUNNERS_CLOUD_EFFORT, RUNNERS_CLOUD_ENVIRONMENT, RUNNERS_CLOUD_FILES, RUNNERS_CLOUD_GITHUB, RUNNERS_CLOUD_HOOKS,
-        RUNNERS_CLOUD_IDEMPOTENCY, RUNNERS_CLOUD_INFERENCE, RUNNERS_CLOUD_LOCAL, RUNNERS_CLOUD_MODEL,
+        RUNNERS_CLOUD_IDEMPOTENCY, RUNNERS_CLOUD_INFERENCE, RUNNERS_CLOUD_LABELS, RUNNERS_CLOUD_LOCAL,
+        RUNNERS_CLOUD_MODEL,
         RUNNERS_CLOUD_ON_BEHALF,
         RUNNERS_CLOUD_ON_BEHALF_WRITES, RUNNERS_CLOUD_PERMISSIONS,
         RUNNERS_CLOUD_PERMISSIONS_BYPASS, RUNNERS_CLOUD_PROFILES, RUNNERS_CLOUD_PROFILES_MEMBER, RUNNERS_CLOUD_REMOTE,
