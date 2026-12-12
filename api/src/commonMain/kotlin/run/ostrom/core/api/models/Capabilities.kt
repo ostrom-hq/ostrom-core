@@ -124,6 +124,14 @@ public object ServerFeatures {
      */
     public const val MCP_PERSONAL: String = "mcp.personal.v1"
 
+    /**
+     * OAuth with upstream MCP servers (TeamCode's `mcp.oauth.v1`, docs/mcp-oauth.md): an HTTPS server takes an `oauth`
+     * block ([McpOAuthSettings]); members connect their per-member servers from the console, administrators connect
+     * shared ones once, service accounts use the client credentials grant; `GET /api/v1/mcp/connections` lists the
+     * caller's connections, and a member's server list gives `authorization` and `authorizeUrl`.
+     */
+    public const val MCP_OAUTH: String = "mcp.oauth.v1"
+
     /** Notifications. */
     public const val NOTIFICATIONS: String = "notifications.v1"
 
@@ -552,9 +560,9 @@ public object ServerFeatures {
         CAPACITY_FORECASTS, CAPACITY_PACING, CAPACITY_POOL_SIZE, CAPACITY_USAGE_RECONCILIATION, CLOUD_ADMIN, DEVICES,
         DEVICES_DETAILS,
         ENVIRONMENT, EVENTS, GATES, GITHUB, GITHUB_LINK, GOVERNANCE, HOOKS, IMPORT_TEAMCODE, INFERENCE, INFERENCE_QUEUE,
-        INFERENCE_CANCEL, MCP, MCP_PERSONAL, MEMORY, NOTIFICATIONS, NOTIFICATIONS_PUSH, NOTIFICATIONS_PUSH_TEST,
-        PACKAGES, RECEIPTS, REPORTS, RULES, RUNNERS, RUNNERS_CLOUD, RUNNERS_CLOUD_AGENT, RUNNERS_CLOUD_AGENT_MESSAGES,
-        RUNNERS_CLOUD_CONVERSATION, RUNNERS_CLOUD_DIRECTORY,
+        INFERENCE_CANCEL, MCP, MCP_PERSONAL, MCP_OAUTH, MEMORY, NOTIFICATIONS, NOTIFICATIONS_PUSH,
+        NOTIFICATIONS_PUSH_TEST, PACKAGES, RECEIPTS, REPORTS, RULES, RUNNERS, RUNNERS_CLOUD, RUNNERS_CLOUD_AGENT,
+        RUNNERS_CLOUD_AGENT_MESSAGES, RUNNERS_CLOUD_CONVERSATION, RUNNERS_CLOUD_DIRECTORY,
         RUNNERS_CLOUD_EFFORT, RUNNERS_CLOUD_ENVIRONMENT, RUNNERS_CLOUD_FILES, RUNNERS_CLOUD_GITHUB, RUNNERS_CLOUD_HOOKS,
         RUNNERS_CLOUD_IDEMPOTENCY, RUNNERS_CLOUD_INFERENCE, RUNNERS_CLOUD_LOCAL, RUNNERS_CLOUD_MODEL,
         RUNNERS_CLOUD_ON_BEHALF,

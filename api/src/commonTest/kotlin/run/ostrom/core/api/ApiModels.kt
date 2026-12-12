@@ -291,6 +291,7 @@ import run.ostrom.core.api.models.EnvironmentVariant
 import run.ostrom.core.api.models.EnvironmentVariantCreate
 import run.ostrom.core.api.models.EnvironmentVariantUpdate
 import run.ostrom.core.api.models.EnvironmentVariantsPage
+import run.ostrom.core.api.models.McpOAuthSettings
 import run.ostrom.core.api.models.McpServer
 import run.ostrom.core.api.models.McpServerList
 import run.ostrom.core.api.models.McpStdioSpec
@@ -594,6 +595,7 @@ internal val apiModels: List<KSerializer<*>> = listOf(
     EnvironmentVariantCreate.serializer(),
     EnvironmentVariantUpdate.serializer(),
     EnvironmentVariantsPage.serializer(),
+    McpOAuthSettings.serializer(),
     McpServer.serializer(),
     McpServerList.serializer(),
     McpStdioSpec.serializer(),
