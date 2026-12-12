@@ -284,9 +284,10 @@ public enum class WaitStatus(
  * @property answer The answer, once resolved.
  * @property createdAt ISO creation.
  * @property resolvedAt ISO resolution.
- * @property resolver `human` (null means `human`), `time` or `event`: who resolves it.
+ * @property resolver `human` (null means `human`), `time`, `event`, or `session` (a message waiting for another
+ *   session's reply, `runners.cloud.agentmessages.v1`, which no request creates): who resolves it.
  * @property dueAt `time`: ISO instant it resolves.
- * @property timeoutAt `event`: ISO instant it resolves as timed out if nothing arrived.
+ * @property timeoutAt `event` or `session`: ISO instant it resolves as timed out if nothing arrived.
  * @property eventSource `event`: where the event comes from (`webhook`).
  * @property resumeMessage `time` or `event`: the line added to the message that wakes the session.
  * @property eventUrl `event`, in the answer that creates it only: the address a CI calls. It holds the wait's secret:

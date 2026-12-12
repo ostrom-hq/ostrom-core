@@ -294,6 +294,12 @@ import run.ostrom.core.api.models.EnvironmentVariantsPage
 import run.ostrom.core.api.models.McpServer
 import run.ostrom.core.api.models.McpServerList
 import run.ostrom.core.api.models.McpStdioSpec
+import run.ostrom.core.api.models.AgentMessage
+import run.ostrom.core.api.models.CloudSessionApproval
+import run.ostrom.core.api.models.CloudSessionDirectoryEntry
+import run.ostrom.core.api.models.CloudSessionDirectoryPage
+import run.ostrom.core.api.models.HostedSessions
+import run.ostrom.core.api.models.SendAgentMessageRequest
 import kotlinx.serialization.KSerializer
 
 /** Every model of the API: each round-trips through JSON (ModelRoundTripTest). */
@@ -591,4 +597,10 @@ internal val apiModels: List<KSerializer<*>> = listOf(
     McpServer.serializer(),
     McpServerList.serializer(),
     McpStdioSpec.serializer(),
+    AgentMessage.serializer(),
+    CloudSessionApproval.serializer(),
+    CloudSessionDirectoryEntry.serializer(),
+    CloudSessionDirectoryPage.serializer(),
+    HostedSessions.serializer(),
+    SendAgentMessageRequest.serializer(),
 )

@@ -28,6 +28,8 @@ import kotlinx.serialization.Serializable
  * @property current Whether the call came from it (`devices.v1`).
  * @property daemon The device's daemon (`runners.cloud.remote.daemon.v1`); null when it never polled or said it
  *   stopped.
+ * @property folders With `?include=folders` (`devices.details.v1`): the folders its daemon published.
+ * @property sessions With `?include=sessions` (`devices.details.v1`): the sessions it hosts, running and paused.
  */
 @Serializable
 public data class Device(
@@ -45,6 +47,8 @@ public data class Device(
     val activeSessions: Int? = null,
     val current: Boolean? = null,
     val daemon: DaemonPresence? = null,
+    val folders: List<DeviceFolder>? = null,
+    val sessions: HostedSessions? = null,
 )
 
 /** A page of devices. */
