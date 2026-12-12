@@ -57,9 +57,9 @@ public data class McpServer(
 )
 
 /**
- * How an HTTPS MCP server obtains OAuth tokens (`mcp.oauth.v1`, TeamCode's docs/mcp-oauth.md). The authorization server,
- * its endpoints and the scopes it offers are discovered from the MCP server; the members (a per-member server) or an
- * administrator (a shared one) connect it from the console, and a service account needs no one.
+ * How an HTTPS MCP server obtains OAuth tokens (`mcp.oauth.v1`, TeamCode's docs/mcp-oauth.md). The authorization
+ * server, its endpoints and the scopes it offers are discovered from the MCP server; the members (a per-member server)
+ * or an administrator (a shared one) connect it from the console, and a service account needs no one.
  *
  * @property grant `authorization_code` (a person signs in from the console) or `client_credentials` (a service
  *   account: a shared server only, with [clientId] and [clientSecret]), an open list.
