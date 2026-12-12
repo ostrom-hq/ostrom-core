@@ -36,19 +36,25 @@ public class CloudSessionsClient internal constructor(private val transport: Tra
      * @param owner The owner whose sessions are listed (`runners.cloud.sessions.owner.v1`, TeamCode's `owner`): only
      *   the caller's own member id is listed, another member's or `all` is refused (403); the caller's when null. A
      *   server without the capability ignores it and lists the caller's sessions: check the capability first.
+     * @param labels Only the sessions carrying every one of these labels (`runners.cloud.labels.v1`, TeamCode's
+     *   `label=key=value`, repeated), at most [run.ostrom.core.api.models.CloudSessionLabels.MAX]. A server without the
+     *   capability ignores them: check the capability first.
      */
+    @Suppress("LongParameterList") // The page and each filter of the list, as the route's query.
     public suspend fun list(
         status: String? = null,
         before: String? = null,
         limit: Int? = null,
         kinds: List<String> = emptyList(),
         owner: String? = null,
+        labels: Map<String, String> = emptyMap(),
     ): CloudSessionPage =
         transport.json(
             HttpMethod.Get,
             "/api/v1/cloud/sessions",
             kinds.map { "kind" to it } +
-                query("owner" to owner, "status" to status, "before" to before, "limit" to limit?.toString()),
+                query("owner" to owner, "status" to status, "before" to before, "limit" to limit?.toString()) +
+                labels.map { (key, value) -> "label" to "$key=$value" },
         )
 
     /** One cloud session (`GET /api/v1/cloud/sessions/{id}`). */
