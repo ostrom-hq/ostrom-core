@@ -13,11 +13,6 @@ internal object ServerGaps {
     val properties: Map<String, String> = mapOf(
         "Device.folders" to "devices.details.v1 (TeamCode #290): served with the sessions port in ostrom-server",
         "Device.sessions" to "devices.details.v1 (TeamCode #290): served with the sessions port in ostrom-server",
-        // mcp.oauth.v1 (TeamCode 1.8.4, docs/mcp-oauth.md): in the ostrom-server pull request that follows.
-        "McpServer.oauth" to "OAuth with upstream MCP servers, served by the next server release",
-        "McpServer.authorization" to "OAuth with upstream MCP servers, served by the next server release",
-        "McpServer.authorizeUrl" to "OAuth with upstream MCP servers, served by the next server release",
-        "McpServer.connection" to "OAuth with upstream MCP servers, served by the next server release",
     )
 
     /** `client.call?parameter`: a query parameter a client call sends that the document's operation lacks. */

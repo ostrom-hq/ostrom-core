@@ -41,8 +41,20 @@ internal class SchemaComparison(
         if (descriptor.isNullable != nullable) {
             problems += "$at: nullable=$nullable in the document, ${descriptor.isNullable} in Kotlin"
         }
-        problems += shape(at, descriptor.unwrapInline(), target)
+        val unwrapped = descriptor.unwrapInline()
+        problems += shape(at, unwrapped, closest(unwrapped, target))
         return problems
+    }
+
+    /**
+     * An answer of one of several shapes (`anyOf` without `null`: a query parameter picks the shape, as
+     * `GET /api/v1/cloud/sessions?scope=org`): the alternative the Kotlin model agrees with best, each compared apart.
+     */
+    private fun closest(descriptor: SerialDescriptor, schema: JsonObject): JsonObject {
+        val alternatives = schema["anyOf"]?.jsonArray?.map { it.jsonObject }
+            ?.filter { OpenApiDocument.types(it) != listOf("null") }
+        if (alternatives == null || alternatives.size < 2) return schema
+        return alternatives.minBy { SchemaComparison(document, gaps).shape("", descriptor, it).size }
     }
 
     private fun shape(at: String, descriptor: SerialDescriptor, schema: JsonObject): List<String> {
