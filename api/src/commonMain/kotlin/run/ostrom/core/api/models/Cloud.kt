@@ -87,13 +87,20 @@ public data class CloudSession(
 
 /**
  * The labels of a cloud session (`runners.cloud.labels.v1`, TeamCode's `LabelRules`, docs/cloud-sessions.md): at most
- * [MAX] non-secret pairs, each key 1 to 63 characters of lowercase letters, digits, `.`, `_`, `/` or `-`, starting and
- * ending with a letter or a digit, each value at most [MAX_VALUE] characters without control characters. The server
- * checks them (400 `invalid_label`).
+ * [MAX] non-secret pairs, each key 1 to [MAX_KEY] characters of lowercase letters, digits, `.`, `_`, `/` or `-`,
+ * starting and ending with a letter or a digit ([KEY]), each value at most [MAX_VALUE] characters without control
+ * characters. The server checks them (400 `invalid_label`); a client checks them first, as TeamCode's CLI and server
+ * share `LabelRules`, so that a mistake is a usage error rather than a refused call.
  */
 public object CloudSessionLabels {
     /** The most labels a session carries, and the most `label` filters of a list. */
     public const val MAX: Int = 16
+
+    /** The longest key. */
+    public const val MAX_KEY: Int = 63
+
+    /** A key: TeamCode's `LabelRules.KEY`. */
+    public val KEY: Regex = Regex("[a-z0-9]([a-z0-9._/-]{0,${MAX_KEY - 2}}[a-z0-9])?")
 
     /** The longest value. */
     public const val MAX_VALUE: Int = 256

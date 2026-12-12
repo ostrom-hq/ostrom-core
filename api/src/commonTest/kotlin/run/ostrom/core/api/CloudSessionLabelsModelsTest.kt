@@ -22,6 +22,7 @@ class CloudSessionLabelsModelsTest {
         assertEquals(16, CloudSessionLabels.MAX)
         assertEquals(256, CloudSessionLabels.MAX_VALUE)
         assertEquals("ostrom.parent", CloudSessionLabels.PARENT)
+        assertEquals(63, CloudSessionLabels.MAX_KEY)
         assertEquals("runners.cloud.labels.v1", ServerFeatures.RUNNERS_CLOUD_LABELS)
         assertTrue(ServerFeatures.RUNNERS_CLOUD_LABELS in ServerFeatures.ALL)
     }
@@ -45,5 +46,15 @@ class CloudSessionLabelsModelsTest {
         val labelled = CreateCloudSessionRequest("claude", labels = mapOf("task" to "1234"))
         val text = OstromJson.encodeToString(serializer, labelled)
         assertTrue(""""labels":{"task":"1234"}""" in text, text)
+    }
+
+    @Test
+    fun aKeyFollowsTeamCodesLabelRules() {
+        listOf("a", "ostrom.parent", "a/b-c_d", "automation-test", "k1", "x".repeat(63)).forEach {
+            assertTrue(CloudSessionLabels.KEY.matches(it), it)
+        }
+        listOf("", "A", "-a", "a-", "a.", "_a", "a b", "a=b", "x".repeat(64)).forEach {
+            assertFalse(CloudSessionLabels.KEY.matches(it), it)
+        }
     }
 }
