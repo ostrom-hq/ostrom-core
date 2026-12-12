@@ -39,10 +39,11 @@ class CloudSessionLabelsModelsTest {
 
     @Test
     fun aCreationLeavesOutLabelsItDoesNotSend() {
-        val plain = OstromJson.encodeToString(CreateCloudSessionRequest.serializer(), CreateCloudSessionRequest("claude"))
+        val serializer = CreateCloudSessionRequest.serializer()
+        val plain = OstromJson.encodeToString(serializer, CreateCloudSessionRequest("claude"))
         assertFalse("labels" in plain, plain)
         val labelled = CreateCloudSessionRequest("claude", labels = mapOf("task" to "1234"))
-        val text = OstromJson.encodeToString(CreateCloudSessionRequest.serializer(), labelled)
+        val text = OstromJson.encodeToString(serializer, labelled)
         assertTrue(""""labels":{"task":"1234"}""" in text, text)
     }
 }
