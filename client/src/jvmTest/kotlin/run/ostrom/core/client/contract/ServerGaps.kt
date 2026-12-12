@@ -10,10 +10,7 @@ package run.ostrom.core.client.contract
 internal object ServerGaps {
 
     /** `Model.property`: a property of a core model that the document's schema lacks, with why it stays. */
-    val properties: Map<String, String> = mapOf(
-        "Device.folders" to "devices.details.v1 (TeamCode #290): served with the sessions port in ostrom-server",
-        "Device.sessions" to "devices.details.v1 (TeamCode #290): served with the sessions port in ostrom-server",
-    )
+    val properties: Map<String, String> = emptyMap()
 
     /** `client.call?parameter`: a query parameter a client call sends that the document's operation lacks. */
     val queryParameters: Map<String, String> = emptyMap()
