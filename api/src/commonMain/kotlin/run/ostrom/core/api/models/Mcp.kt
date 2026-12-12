@@ -24,6 +24,13 @@ import kotlinx.serialization.Serializable
  *   its secrets may.
  * @property version Bumped at each change (read only).
  * @property owner The member a personal server belongs to; null for a team server (read only).
+ * @property oauth How an HTTPS server that asks for an OAuth sign-in obtains its tokens (`mcp.oauth.v1`, ostrom-server
+ *   docs/mcp-oauth.md), instead of a credential; fixed at creation like the URL, except the secret of its client.
+ * @property authorization The connection state of an OAuth server in a member's list (read only): `connected`,
+ *   `needs_authorization`, `expired` or `failed`, an open list.
+ * @property authorizeUrl The console page where that server is connected, in a member's list (read only).
+ * @property connection The connection state of a shared OAuth server in an administrator's list (read only), with the
+ *   values of [authorization]; a per-member server's connections are on its assignments.
  */
 @Serializable
 public data class McpServer(
@@ -43,6 +50,36 @@ public data class McpServer(
     val version: Int? = null,
     val createdAt: String? = null,
     val owner: String? = null,
+    val oauth: McpOAuthSettings? = null,
+    val authorization: String? = null,
+    val authorizeUrl: String? = null,
+    val connection: String? = null,
+)
+
+/**
+ * How an HTTPS MCP server obtains OAuth tokens (`mcp.oauth.v1`, TeamCode's docs/mcp-oauth.md). The authorization server,
+ * its endpoints and the scopes it offers are discovered from the MCP server; the members (a per-member server) or an
+ * administrator (a shared one) connect it from the console, and a service account needs no one.
+ *
+ * @property grant `authorization_code` (a person signs in from the console) or `client_credentials` (a service
+ *   account: a shared server only, with [clientId] and [clientSecret]), an open list.
+ * @property clientId A client the administrator registered with the authorization server; required for
+ *   `client_credentials`. Without it, Ostrom uses its client ID metadata document or registers itself.
+ * @property clientSecret The name of the secret holding that client's secret (an organization secret for a team
+ *   server, the owner's personal secret for a personal one), never its value.
+ * @property scope Space-separated scopes to request instead of those the server advertises.
+ * @property tokenEndpoint `client_credentials` only: the token URL of a server that publishes no metadata.
+ * @property clientAuth `client_secret_basic`, `client_secret_post` or `none`; chosen from the authorization server's
+ *   metadata when absent.
+ */
+@Serializable
+public data class McpOAuthSettings(
+    val grant: String,
+    val clientId: String? = null,
+    val clientSecret: String? = null,
+    val scope: String? = null,
+    val tokenEndpoint: String? = null,
+    val clientAuth: String? = null,
 )
 
 /**
