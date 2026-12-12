@@ -101,7 +101,6 @@ public object CloudSessionLabels {
     /** The label naming the session that asked for this one (TeamCode's `teamcode.parent`): the asking session's id. */
     public const val PARENT: String = "ostrom.parent"
 }
-}
 
 /**
  * Who created a cloud session (`runners.cloud.onbehalf.v1`, TeamCode's attribution).
