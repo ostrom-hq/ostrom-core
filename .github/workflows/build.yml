@@ -89,6 +89,8 @@ jobs:
       - name: Uncovered lines and branches
         if: always()
         run: python3 .github/scripts/kover_missed.py
+      - name: The publish job's cleanup of a partial version (self-test)
+        run: python3 .github/scripts/drop_partial_version.py --self-test
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -147,9 +149,21 @@ jobs:
           path: ~/.konan
           key: konan-${{ runner.os }}-${{ runner.arch }}-2.4.21-${{ hashFiles('gradle/libs.versions.toml') }}
           restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-2.4.21-
+      # GitHub Packages answers 409 to a file sent twice, so a publication cut short (a Maven Central error on a later
+      # target, a PUT accepted but answered too late and sent again by Gradle) could never be completed, by a retry or
+      # by a rerun (runs 940 and 942, 12/12). Each attempt first removes what an earlier one left of 0.1.<run>, then
+      # publishes it whole; nothing consumes the version before this job is green.
       - name: Publish run.ostrom:ostrom-* 0.1.<run> to GitHub Packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: 0.1.${{ github.run_number }}
           ORG_GRADLE_PROJECT_ostromCoreVersion: 0.1.${{ github.run_number }}
-        run: ./gradlew --no-daemon publishAllPublicationsToGitHubPackagesRepository
+        run: |
+          for attempt in 1 2 3; do
+            python3 .github/scripts/drop_partial_version.py "$VERSION"
+            if ./gradlew --no-daemon publishAllPublicationsToGitHubPackagesRepository; then exit 0; fi
+            echo "::warning title=publish::Publishing $VERSION failed (attempt $attempt of 3)."
+            [ "$attempt" -eq 3 ] || sleep $((attempt * 30))
+          done
+          exit 1
       - run: echo "Published run.ostrom:ostrom-api, ostrom-client, ostrom-receipts, ostrom-telemetry and ostrom-actions 0.1.${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
